@@ -17,6 +17,6 @@ class Zone:
     color: str | None = None
     max_drones: int = 1
 
-    def __post__init__(self):
+    def __post_init__(self) -> None:
         if self.max_drones <= 0:
             raise ValueError("Zone capacity must be positive")

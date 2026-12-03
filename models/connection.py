@@ -6,9 +6,9 @@ class Connection:
     zone2: str
     max_link_capacity: int = 1
 
-    def __post__init__(self):
+    def __post_init__(self) -> None:
         if self.max_link_capacity <= 0:
-            raise ValueError("Conncetion capacity must be positive")
+            raise ValueError("Connection capacity must be positive")
 
     @property
     def name(self) -> str:
@@ -24,4 +24,4 @@ class Connection:
         if zone_name == self.zone2:
             return self.zone1
 
-        raise ValueError(f"{zone_name} is not part of this conncetion")
+        raise ValueError(f"{zone_name} is not part of this connection")
