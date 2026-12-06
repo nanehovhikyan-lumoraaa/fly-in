@@ -15,3 +15,21 @@ class ParseError(Exception):
             super.__init__(message)
         else:
             super.__init__(f"line {line_number}: {message}")
+
+
+class MapParser:
+    def __init__(self) -> None:
+        self._map: Map | None = None
+
+    def parse_file(self, path: str) -> Map:
+        try:
+            with open(path, 'r', encoding = "UTF-8") as file:
+                lines = file.readlines()
+        except OSError as error:
+            raise ParseError(f"Cannot read '{path}: {error.strerror}")
+        except UnicodeDecodeError:
+            raise ParseError(f"'{path}' is not a valid text file.")
+        return self.parse_lines(lines)
+
+    def parse_lines(self, lines) -> Map:
+        
