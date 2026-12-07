@@ -1,6 +1,7 @@
 from models.zone import Zone
 from models.connection import Connection
 
+
 class Map:
     def __init__(self, drone_count: int):
         if drone_count <= 0:
@@ -11,16 +12,14 @@ class Map:
         self.connections: dict[frozenset[str], Connection] = {}
         self.adjacency: dict[str, list[Connection]] = {}
         self.start_zone: str | None = None
-        self.end_zone : str | None = None
-
+        self.end_zone: str | None = None
 
     def add_zone(self, zone: Zone) -> None:
         if zone.name in self.zones:
             raise ValueError(f"Zone '{zone.name}' already exists")
-        
+
         self.zones[zone.name] = zone
         self.adjacency[zone.name] = []
-
 
     def add_connection(self, connection: Connection) -> None:
         if connection.zone1 not in self.zones:
@@ -37,7 +36,6 @@ class Map:
         self.adjacency[connection.zone1].append(connection)
         self.adjacency[connection.zone2].append(connection)
 
-
     def set_start(self, zone_name: str) -> None:
         if zone_name not in self.zones:
             raise ValueError(f"Unknown start zone: {zone_name}")
@@ -45,14 +43,12 @@ class Map:
             raise ValueError("Start zone already defined")
         self.start_zone = zone_name
 
-
     def set_end(self, zone_name: str) -> None:
         if zone_name not in self.zones:
             raise ValueError(f"Unknown end zone: {zone_name}")
         if self.end_zone is not None:
             raise ValueError("End zone already defined")
         self.end_zone = zone_name
-
 
     def get_connections(self, zone_name: str) -> list[Connection]:
         if zone_name not in self.zones:
